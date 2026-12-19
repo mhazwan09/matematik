@@ -96,6 +96,7 @@ function on2(sel, f) { Array.prototype.forEach.call(root.querySelectorAll(sel), 
 SCREENS.home = function () {
   var U = units();
   html(bar('<strong>' + esc(me.name) + '</strong><span class="en">Matematik Tahun ' + me.year + '</span>', 1, '<button class="bar-btn progress">' + starHTML(3).replace(/(<span class="star on">★<\/span>){2}/, '') + '<span>Kemajuan<span class="en">Progress</span></span></button>') + '<main class="wrap">' +
+    (SCREENS.print ? '<button class="big alt ws-open">' + label('Cetak Lembaran', 'Print Worksheet') + '</button>' : '') +
     U.map(function (u) {
       var done = u.subs.filter(function (s) { return peek(u, s).m; }).length;
       return '<section><h2 class="unit"><span class="unit-no">Unit ' + u.unit + '</span><span>' + two(u.title) + '</span><span class="count">' + done + ' / ' + u.subs.length + '</span></h2><div class="subs">' +
@@ -103,6 +104,7 @@ SCREENS.home = function () {
     }).join('') + '</main>');
   backTo({ name: 'start' });
   on('.progress', 'click', function () { go({ name: 'progress', who: me.id }); });
+  on('.ws-open', 'click', function () { go({ name: 'print', who: me.id }); });
   on('.sub', 'click', function (el) { go({ name: 'sub', who: me.id, unit: +el.dataset.u, sub: el.dataset.s }); });
 };
 
@@ -412,6 +414,10 @@ function readCode(text) {
   });
   return { count: count };
 }
+
+/* ---------- printable worksheets (print.js) ---------- */
+if (KA.printScreens) KA.printScreens({ SCREENS: SCREENS, esc: esc, rich: rich, math: math, two: two, label: label, $: $, on: on, on2: on2, html: html, go: go, bar: bar, backTo: backTo, units: units, asked: asked, why: why,
+  me: function () { return me; }, view: function () { return view; } });
 
 /* ---------- start-up: load data/t5-unit1.js, t5-unit2.js ... until one is missing ---------- */
 function loadYear(year, n) {

@@ -1,7 +1,7 @@
 /* Makes the app work offline. Online it always fetches the newest files, so there is no version
    number to change after an update or after adding a data file. */
 var CACHE = 'latih-matematik';
-var CORE = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+var CORE = ['./', 'index.html', 'style.css', 'print.css', 'core.js', 'print.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 var YEARS = [5, 6], WAIT = 2500, slowUntil = 0;
 
 function get(url) { return fetch(url, { cache: 'no-cache' }); }

@@ -1,0 +1,71 @@
+/* Worksheets (print.js). The paper is black on white on the screen too, so the preview shows what will print. */
+.ws-open { margin-bottom: 1rem; }
+.ws-opts { display: grid; grid-gap: .6rem; margin-top: .6rem; } .ws-opts.three { grid-template-columns: repeat(3, 1fr); } .ws-opts.two-col { grid-template-columns: 1fr 1fr; }
+.ws-options .small { margin-top: .8rem; }
+.ws-opt { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: .4rem .8rem; border-radius: 14px; border: 3px solid var(--line); background: #f2f8f8; font-weight: 700; line-height: 1.2; }
+.ws-opt.o-sub { justify-content: flex-start; text-align: left; } .ws-opt b { width: 3rem; flex: none; }
+.ws-opt[aria-pressed=true] { background: var(--sun); border-color: var(--ink); }
+.ws-again label { display: block; margin-top: .4rem; }
+.ws-again input { width: 100%; min-height: 60px; margin: .6rem 0 .3rem; padding: .4rem .9rem; font-size: 1.3rem; text-transform: uppercase; border: 3px solid var(--line); border-radius: 14px; background: #fff; }
+@media (max-width: 640px) { .ws-opts.two-col { grid-template-columns: 1fr; } }
+.ws-view { padding: 1rem; }
+.ws-tools { display: grid; grid-template-columns: 1fr 1fr; grid-gap: .8rem; max-width: 780px; margin: 0 auto; }
+
+.sheet { max-width: 210mm; margin: 0 auto; font-size: 11.5pt; line-height: 1.35; }
+.sheet * { color: #000 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+.ws-paper { padding: 12mm; margin-bottom: 1rem; background: #fff !important; border: 1px solid #999; }
+.sheet i, .sheet .en { font-size: .86em; font-style: italic; font-weight: 400; } .sheet i.var { font-size: 1em; }
+.ws-head { border-bottom: 2px solid #000; padding-bottom: 2mm; margin-bottom: 4mm; }
+.ws-title { display: flex; justify-content: space-between; align-items: baseline; } .ws-title h1 { font-size: 16pt; }
+.ws-code { font-weight: 700; white-space: nowrap; margin-left: 4mm; font-family: Consolas, "Courier New", monospace; }
+.ws-topics { font-size: 9.5pt; }
+.ws-fields { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 4mm; } .ws-fields span { margin: 0 4mm 1mm 0; overflow-wrap: anywhere; } .ws-fields span:last-child { margin-right: 0; }
+.ws-made { font-size: 8pt; text-align: right; }
+
+.ws-probe { position: absolute; top: 0; left: 0; max-width: none; visibility: hidden; } .ws-probe .ws-main { width: 186mm; padding: 0; border: 0; } .ws-probe .ws-key { display: none; }
+
+.ws-row { display: flex; break-inside: avoid; page-break-inside: avoid; padding: 2.5mm 0 calc(4mm * var(--tight, 1)); border-bottom: 1px solid #bbb; }
+.ws-row:last-child { border-bottom: 0; }
+.ws-q { display: flex; flex: 1 1 0; min-width: 0; } .pair .ws-q + .ws-q { margin-left: 4mm; padding-left: 4mm; border-left: 1px solid #bbb; }
+.ws-no { flex: none; width: 9mm; font-weight: 700; } .ws-body { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ws-room { flex: none; }
+.ws-line { display: flex; align-items: flex-end; justify-content: flex-end; min-height: 9mm; margin-top: auto; } .ws-line > * { margin-left: 2mm; white-space: nowrap; }
+.ws-fill { flex: 0 1 62mm; min-width: 20mm; align-self: stretch; border-bottom: 1px solid #000; }
+.ws-jwp { font-size: .9em; }
+.ws-rule { height: calc(5mm + 5mm * var(--tight, 1)); border-bottom: 1px solid #000; } .ws-lang { margin-top: 3mm; }
+.ws-choices { list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 2mm 6mm; } .pair .ws-choices { grid-template-columns: 1fr; }
+.ws-choices li { display: flex; align-items: center; } .ws-box { flex: none; width: 5mm; height: 5mm; margin-right: 2.5mm; border: 1.5px solid #000; font-weight: 700; line-height: 4.4mm; text-align: center; }
+.ws-nums { display: flex; flex-wrap: wrap; } .ws-nums span { min-width: 13mm; padding: 1.5mm 3mm; text-align: center; font-size: 13pt; font-weight: 700; }
+.ws-nums .ring { border: 1.5px solid #000; border-radius: 50% !important; }
+.ws-order { display: flex; margin-top: 2mm; } .ws-order span { flex: 1; max-width: 34mm; height: 11mm; border: 1.5px solid #000; margin-right: 3mm; }
+
+.sheet .prompt { font-size: 11.5pt; line-height: 1.35; } .sheet .prompt .en { margin-top: 0; } .sheet .prompt.long { line-height: 1.45; }
+.sheet .math { font-size: 14pt; margin: 2mm 0; text-align: left; line-height: 1.5; } .sheet .math u { border-bottom: 2px solid #000; }
+.sheet .pair .math { font-size: 12.5pt; } .sheet .pair .blank { min-width: 1.8em; }
+.sheet .fr > span + span { border-top: 1.5px solid #000; }
+.sheet .blank { border: 1.5px solid #000; line-height: 1.3; } .sheet .blank.other { border: 1.5px dashed #000; }
+.sheet .say { font-size: 13pt; margin: 2mm 0; padding: 0; }
+.sheet .seq { justify-content: flex-start; margin: 2mm 0; } .sheet .seq li { margin: 0 2.5mm 1mm 0; padding: 1mm 2.5mm; border: 1.5px solid #000; font-size: 12.5pt; } .sheet .seq .hole { min-width: 18mm; } .sheet .seq.digit li { font-size: 14pt; min-width: 10mm; }
+.sheet .terms { justify-content: flex-start; margin: 2mm 0; font-size: 12.5pt; } .sheet .term .en { font-size: .72em; }
+.sheet .scroll { margin: 2mm 0; overflow: visible; } .sheet table { border-collapse: collapse; margin: 0; } .sheet th, .sheet td { border: 1px solid #000; padding: 1mm 3mm; font-size: 11pt; }
+.sheet .pv th { font-size: 8pt; min-width: 0; padding: .5mm 2mm; } .sheet .pv td { font-size: 12pt; }
+.sheet .est { display: flex; grid-gap: 4mm; margin: 1mm 0; } .sheet .est figure { width: 58mm; padding: 0; } .sheet .est svg { width: calc(17.5mm + 17.5mm * var(--tight, 1)); } .sheet .cap { font-size: 11.5pt; }
+.sheet .water { fill: #bdbdbd; } .sheet .side { fill: #e4e4e4; stroke: #000; } .sheet .kit { stroke: #000; } .sheet .dot { fill: #000; } .sheet .brick { fill: #cfcfcf; stroke: #000; } .sheet .cab { fill: #fff; stroke: #000; } .sheet .cab-glass { fill: #e4e4e4; stroke: #000; }
+.sheet .glass, .sheet .post, .sheet .mark { stroke: #000; } .sheet .mark { opacity: 1; } .sheet .bed, .sheet .tyre { fill: #000; }
+
+.ws-ex { border: 1.5px solid #000; padding: 2.5mm 4mm; margin-bottom: 4mm; break-inside: avoid; page-break-inside: avoid; } .ws-ex h2 { font-size: 11.5pt; }
+.ws-ex .why { font-size: 10.5pt; } .ws-ex .why > * + * { margin-top: 1mm; } .ws-ex .step { padding: 0; font-size: 11pt; line-height: 1.4; } .ws-ex .pill { border: 0; padding: 0 2mm 0 0; margin: 0; }
+
+.ws-answers { list-style: none; columns: 2; column-gap: 8mm; font-size: 10pt; }
+.ws-answers li { display: flex; break-inside: avoid; page-break-inside: avoid; padding: 1mm 0 1.5mm; } .ws-answers li > div { min-width: 0; } .ws-ans { font-size: 11pt; overflow-wrap: anywhere; }
+.ws-answers p { font-size: 9.5pt; }
+.ws-cut { margin-top: 5mm; border-top: 1.5px dashed #000; font-size: 8.5pt; }
+
+@page { size: A4 portrait; margin: 12mm 12mm 14mm; @bottom-left { font: 8pt sans-serif; } @bottom-right { font: 8pt sans-serif; content: counter(page) " / " counter(pages); } }
+@media print {
+  html, body { background: #fff; }
+  .bar, .ws-tools, .ws-note { display: none !important; }
+  .ws-view { padding: 0; } .sheet { max-width: none; }
+  .ws-paper { padding: 0; margin: 0; border: 0; }
+  .ws-key { break-before: page; page-break-before: always; }
+  .ws-head { break-after: avoid; page-break-after: avoid; }
+}

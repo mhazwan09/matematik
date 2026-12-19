@@ -324,7 +324,7 @@ M.seq = function (full, ask, k, hide, letter) {
                     : [rule, mulRule(!up, f), mulRule(up, f + 1), mulRule(up, f > 2 ? f - 1 : f + 3)];
     all.forEach(function (o) { o.v = o.bm + ' / ' + o.en; });
     qn.prompt = bi('Nyatakan pola nombor ini.', 'State the number pattern.');
-    qn.answer = { type: 'choice', value: rule.v, options: shuffle(all) };
+    qn.answer = { type: 'choice', value: rule.v, options: shuffle(all), shuffled: true };
   } else if (ask === 'miss') {
     qn.prompt = bi('Nyatakan nilai *' + letter + '*.', 'State the value of *' + letter + '*.');
     qn.answer = num(full[hide], { form: 'whole' });
