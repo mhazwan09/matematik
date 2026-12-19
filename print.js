@@ -143,7 +143,9 @@ function working(q) {
   if (kind === 'select' || kind === 'order') return '';
   if (list.length || q.k === 'pc') return list.map(function (w) { return '<p>' + w.list.map(function (s) { return nb(esc(s)); }).join(', ') + '</p>'; }).join('');
   var t = q.why.filter(function (w) { return w.bm && /[1-9]/.test(w.bm); })[0];
-  return m.length ? m.map(function (w) { return '<p>' + math(w.m) + '</p>'; }).join('') : t ? '<p>' + rich(t.bm) + (t.en ? ' <i>' + rich(t.en) + '</i>' : '') + '</p>' : '';
+  /* 5.8 = 5 8/10 = 5 4/5: the key shows only the simplest form */
+  function simple(s) { var p = s.split(' = '); return p.length === 3 && /\/\d+$/.test(p[1]) && /\/\d+$/.test(p[2]) ? p[0] + ' = ' + p[2] : s; }
+  return m.length ? m.map(function (w) { return '<p>' + math(simple(w.m)) + '</p>'; }).join('') : t ? '<p>' + rich(t.bm) + (t.en ? ' <i>' + rich(t.en) + '</i>' : '') + '</p>' : '';
 }
 function names(S) {
   return S.o.topics.length ? S.subs.map(function (s) { return '<span><b>' + s.id + '</b> ' + esc(s.title.bm) + ' <i>' + esc(s.title.en) + '</i></span>'; }).join('; ') : '<b>Seluruh unit</b> <i>Whole unit</i>';

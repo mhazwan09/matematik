@@ -86,7 +86,8 @@ function buyers(t, teen, men, yr) {
 var STATES = ['Kedah', 'Selangor', 'Johor', 'Perak', 'Pahang', 'Sabah', 'Sarawak', 'Kelantan', 'Melaka'];
 var SCH = ['SK Ampang', 'SK Kuang', 'SK Kepong', 'SK Rawang', 'SK Damai', 'SK Seri Indah', 'SK Cempaka'];
 function randomDecimal() { return ri(0, 9) + '.' + String(K.until(function () { return ri(1, 999); }, function (v) { return v % 100 || Math.random() < 0.3; })).padStart(3, '0').replace(/0+$/, ''); }
-function randomFraction() { var d = pick([3, 4, 5, 6, 7, 8, 9, 10]), w = pick([0, ri(1, 9)]); return (w ? w + ' ' : '') + ri(1, d - 1) + '/' + d; }
+/* always in simplest form; only book questions keep tenths such as 8/10 */
+function randomFraction() { var d = pick([3, 4, 5, 6, 7, 8, 9, 10]), w = pick([0, ri(1, 9)]), a = K.until(function () { return ri(1, d - 1); }, function (v) { return K.Q(v, d).d === BigInt(d); }); return (w ? w + ' ' : '') + a + '/' + d; }
 
 KA.unit({
   year: 6, unit: 1, title: bi('Nombor Bulat dan Operasi', 'Whole Numbers and Operations'),
